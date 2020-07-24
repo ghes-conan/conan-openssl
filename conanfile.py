@@ -80,7 +80,7 @@ class OpenSSLConan(ConanFile):
         if not show_output and not tools.os_info.is_windows and tools.which("bash"):
             command += ' | while read line; do printf "%c" .; done'
             # pipe doesn't fail if first part fails
-            command = 'bash -l -c -o pipefail "%s"' % command.replace('"', '\\"')
+            command = 'bash -c -o pipefail "%s"' % command.replace('"', '\\"')
         with tools.chdir(self.subfolder):
             self.output.write("------RUNNING-------\n%s" % command)
             if self.settings.compiler == "clang" and "TRAVIS" in os.environ:  # Output ruin travis builds
